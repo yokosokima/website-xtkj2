@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X TKJ-2 - Website Kelas</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            background: #0f172a;
+            background-image: 
+                linear-gradient(rgba(20, 184, 166, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(20, 184, 166, 0.07) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- DEKORASI LATAR BELAKANG --- */
+        .bg-deco {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(45, 212, 191, 0.2);
+            box-shadow: 0 0 10px rgba(45, 212, 191, 0.5);
+            animation: moveUp 10s infinite linear;
+        }
+        @keyframes moveUp {
+            0% { transform: translateY(110vh) scale(1); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* --- GARIS POJOK (CIRCUIT DECO) --- */
+        .circuit {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 2px solid rgba(45, 212, 191, 0.3);
+            z-index: 1; 
+            pointer-events: none;
+        }
+        .c-top-left { 
+            top: 20px; 
+            left: 20px; 
+            border-right: none; 
+            border-bottom: none; 
+        }
+        /* DITURUNKAN LAGI: bottom -80px agar garis terlihat utuh di bawah kotak */
+        .c-bottom-right { 
+            bottom: -80px; 
+            right: 20px; 
+            border-left: none; 
+            border-top: none; 
+        }
+
+        nav {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 8px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #2dd4bf;
+        }
+        nav a {
+            color: #2dd4bf;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .announcement {
+            background: #2dd4bf;
+            color: #0f172a;
+            padding: 4px 0;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 10px 20px 20px 20px;
+            box-sizing: border-box;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            box-sizing: border-box;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+
+        .logo-container {
+            width: 380px; 
+            height: 380px; 
+            margin: -20px auto 5px auto;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            position: relative;
+            animation: floatAndGlow 4s ease-in-out infinite alternate;
+        }
+        .logo-container img { max-width: 100%; }
+
+        @keyframes floatAndGlow {
+            from { transform: translateY(0px) scale(1); filter: drop-shadow(0 0 15px rgba(45, 212, 191, 0.4)); }
+            to { transform: translateY(-20px) scale(1.05); filter: drop-shadow(0 0 40px rgba(45, 212, 191, 0.8)); }
+        }
+
+        h1 { text-align: center; font-size: 3.5rem; margin: 0; text-shadow: 0 0 20px #2dd4bf; letter-spacing: 5px; line-height: 1; }
+        h2 { color: #2dd4bf; text-align: center; font-size: 1.5rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 3px; }
+
+        .siswa-list { list-style: none; padding: 0; }
+        .siswa-list li {
+            background: rgba(255, 255, 255, 0.05);
+            margin-bottom: 8px;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border-left: 4px solid #2dd4bf;
+            display: flex;
+            gap: 15px;
+            transition: 0.3s;
+        }
+        .siswa-list li:hover { background: rgba(45, 212, 191, 0.15); transform: translateX(10px); }
+        .no-absen { color: #2dd4bf; font-weight: bold; min-width: 25px; }
+
+        .tree { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+        .node {
+            background: #1e293b;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #2dd4bf;
+            text-align: center;
+            min-width: 160px;
+            box-shadow: 0 0 10px rgba(45, 212, 191, 0.3);
+        }
+        .line { width: 2px; height: 20px; background: #2dd4bf; }
+        .flex-node { display: flex; gap: 12px; width: 100%; justify-content: center; }
+        .node-half { flex: 1; background: #1e293b; padding: 12px 5px; border-radius: 12px; border: 1px solid #2dd4bf; text-align: center; font-size: 11px; }
+
+        .gallery-container { column-count: 3; column-gap: 10px; width: 100%; }
+        .gallery-item {
+            width: 100%;
+            display: block;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            break-inside: avoid;
+            transition: 0.3s;
+        }
+        .gallery-item:hover { transform: scale(1.03); border-color: #2dd4bf; }
+
+        footer { text-align: center; padding: 40px 0; opacity: 0.6; font-size: 11px; letter-spacing: 2px; }
+
+        @media (max-width: 600px) {
+            .logo-container { width: 260px; height: 260px; margin: -10px auto 5px auto; }
+            h1 { font-size: 2.5rem; }
+            .gallery-container { column-count: 2; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-deco">
+        <div class="particle" style="width:10px; height:10px; left:15%; animation-delay:0s;"></div>
+        <div class="particle" style="width:12px; height:12px; left:70%; animation-delay:5s;"></div>
+    </div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#siswa">SISWA</a>
+        <a href="#struktur">STRUKTUR</a>
+        <a href="#galeri">GALERI</a>
+    </nav>
+
+    <div class="announcement">
+        <marquee scrollamount="7">📢 Welcome to Class X TKJ-2 • SMK Intensif Baitussalam • X TKJ-2 is the best class • Nice to meet you all!!</marquee>
+    </div>
+
+    <section id="home">
+        <div class="circuit c-top-left"></div>
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/450?text=LOGO+TKJ'">
+        </div>
+        <h1>X TKJ-2</h1>
+        <p style="text-align: center; opacity: 0.9; letter-spacing: 5px; font-weight: bold; color: #2dd4bf; margin: 0;">TKJ BISA TKJ HEBAT</p>
+        
+        <div class="card" style="margin-top: 10px; padding: 12px; text-align: center; border: 2px solid #2dd4bf; background: rgba(45, 212, 191, 0.15);">
+            <h2 style="margin-bottom: 5px; font-size: 1rem; color: #fff; text-shadow: 0 0 10px #2dd4bf; letter-spacing: 2px;">WALI KELAS</h2>
+            <div class="node" style="margin: 5px auto 0 auto; background: #2dd4bf; color: #0f172a; font-weight: 900; min-width: 200px; border: none; font-size: 1.1rem; box-shadow: 0 0 25px #2dd4bf;">
+                Mila Christanti S.Pi
+            </div>
+        </div>
+    </section>
+
+    <section id="siswa">
+        <div class="card">
+            <h2>DATA SISWA</h2>
+            <ul class="siswa-list">
+                <li><span class="no-absen">01</span> <span>Ahmad Fauzir Rohman</span></li>
+                <li><span class="no-absen">02</span> <span>Army Lathifah Indrianti</span></li>
+                <li><span class="no-absen">03</span> <span>Berlyyan Adhitya Pamungkas</span></li>
+                <li><span class="no-absen">04</span> <span>Deven Faisol Amir</span></li>
+                <li><span class="no-absen">05</span> <span>Dhenata Anggun Okdania Permatasari</span></li>
+                <li><span class="no-absen">06</span> <span>Faros Fabian Wibowo</span></li>
+                <li><span class="no-absen">07</span> <span>Helen Wahyu Setyoasih</span></li>
+                <li><span class="no-absen">08</span> <span>Muhammad Aris Maulana</span></li>
+                <li><span class="no-absen">09</span> <span>Moch Adnan Choirul Majid</span></li>
+                <li><span class="no-absen">10</span> <span>Moch Prince Satria Agung</span></li>
+                <li><span class="no-absen">11</span> <span>Muhamad Umar Afandi</span></li>
+                <li><span class="no-absen">12</span> <span>Muhammad Fadhila Al Farizi</span></li>
+                <li><span class="no-absen">13</span> <span>Muhammad Fiki Ardiansyah</span></li>
+                <li><span class="no-absen">14</span> <span>Muhammad Nuur Mustakim</span></li>
+                <li><span class="no-absen">15</span> <span>Safira Dwi Widya Nur Rahma</span></li>
+                <li><span class="no-absen">16</span> <span>Silfia Wulan Junaini</span></li>
+                <li><span class="no-absen">17</span> <span>Syalwa Khufata Putri</span></li>
+                <li><span class="no-absen">18</span> <span>Wiwin Febrianti Azzahra Putri</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="struktur">
+        <div class="card">
+            <h2>STRUKTUR KELAS</h2>
+            <div class="tree">
+                <div class="node">KETUA KELAS<br><b>Muhamad Umar Afandi</b></div>
+                <div class="line"></div>
+                <div class="node">WAKIL KETUA<br><b>Dhenata Anggun Okdania Permatasari</b></div>
+                <div class="line"></div>
+                <div class="flex-node">
+                    <div class="node-half">BENDAHARA I<br><b>Syalwa Khufata Putri</b></div>
+                    <div class="node-half">BENDAHARA II<br><b>Muhammad Nuur Mustakim</b></div>
+                </div>
+                <div class="line"></div>
+                <div class="node">SEKRETARIS<br><b>Army Lathifah Indrianti</b></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeri">
+        <div class="circuit c-bottom-right"></div>
+        <div class="card">
+            <h2>CLASS MEMORY</h2>
+            <div class="gallery-container">
+                <img src="foto1.jpg" class="gallery-item" onerror="this.src='https://via.placeholder.com/150x200?text=F1'">
+                <img src="foto2.jpg" class="gallery-item" onerror="this.src='https://via.placeholder.com/200x150?text=F2'">
+                <img src="foto3.jpg" class="gallery-item" onerror="this.src='https://via.placeholder.com/150x200?text=F3'">
+                <img src="foto4.jpg" class="gallery-item" onerror="this.src='https://via.placeholder.com/200x150?text=F4'">
+                <img src="foto5.jpg" class="gallery-item" onerror="this.src='https://via.placeholder.com/150x200?text=F5'">
+                <img src="foto6.jpg" class="gallery-item" onerror="this.src='https://via.placeholder.com/200x150?text=F6'">
+                <img src="foto7.jpg" class="gallery-item" onerror="this.src='https://via.placeholder.com/150x200?text=F7'">
+                <img src="foto8.jpg" class="gallery-item" onerror="this.src='https://via.placeholder.com/200x150?text=F8'">
+                <img src="foto9.jpg" class="gallery-item" onerror="this.src='https://via.placeholder.com/150x200?text=F9'">
+                <img src="foto10.jpg" class="gallery-item" onerror="this.src='https://via.placeholder.com/200x150?text=F10'">
+                <img src="foto11.jpg" class="gallery-item" onerror="this.src='https://via.placeholder.com/150x200?text=F11'">
+            </div>
+            <footer>&copy; SMK INTENSIF BAITUSSALAM <br> have fun with everyting </footer>
+        </div>
+    </section>
+
+</body>
+</html>
